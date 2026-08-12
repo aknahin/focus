@@ -87,7 +87,10 @@ async function allowTabForDomain(tabId, domain) {
       },
     ],
   });
-  return { ok: true };
+  // Navigate here, after the allow rule is committed, so the request can't
+  // race the block rule and bounce back to the block page.
+  await chrome.tabs.update(tabId, { url: `https://${domain}` });
+  return { ok: true, tabId };
 }
 
 async function clearTabAllows() {
@@ -197,7 +200,12 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
         sendResponse(await disableFocus());
         break;
       case "allowTab":
-        sendResponse(await allowTabForDomain(sender.tab?.id, msg.domain));
+        // Prefer the tab id the page resolved via chrome.tabs.getCurrent(),
+        // falling back to sender.tab (which can be undefined for extension
+        // pages reached through a declarativeNetRequest redirect).
+        sendResponse(
+          await allowTabForDomain(msg.tabId ?? sender.tab?.id, msg.domain)
+        );
         break;
       case "syncRules":
         await syncRules();

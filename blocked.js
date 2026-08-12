@@ -53,12 +53,22 @@ backBtn.addEventListener("click", () => {
 });
 
 // Hold to allow — unblocks this domain in THIS TAB ONLY (not the whole
-// session), then loads the site.
+// session). We resolve our own tab id here (sender.tab is unreliable for a
+// page opened via a DNR redirect) and let the background add the rule and
+// navigate the tab once it's committed.
 attachHold(allowBtn, async () => {
   if (!site) return;
   allowBtn.disabled = true;
-  await chrome.runtime.sendMessage({ type: "allowTab", domain: site });
-  location.replace("https://" + site);
+  const tab = await chrome.tabs.getCurrent();
+  const res = await chrome.runtime.sendMessage({
+    type: "allowTab",
+    domain: site,
+    tabId: tab?.id,
+  });
+  // If the background couldn't navigate for us, fall back to navigating here.
+  if (!res || !res.ok) {
+    location.replace("https://" + site);
+  }
 });
 
 renderTimer();
