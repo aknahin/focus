@@ -25,7 +25,9 @@ time, or until you close the browser. Everything else stays exactly where you le
 - 🎯 **One-tap Focus mode** — a glowing control center in your toolbar. On means blocked, off means free.
 - ⏱️ **Focus your way** — start a **25 min** or **1 hour** sprint, pick a **custom** duration, or run **until you close the browser**.
 - 🧘 **A gentle wall, not a brick one** — blocked sites redirect to a calm *"Stay Focused"* page with a live countdown, not a scary error.
-- ✅ **Temporary allow** — need one blocked site right now? Tick the checkmark and it's allowed for the rest of the session only.
+- ✋ **Hold to allow / hold to end** — the "allow" and "end session" buttons are press-and-hold, with a fill sweep, so you never break focus by a stray click.
+- 🪟 **Per-tab escape hatch** — need a blocked site right now? *Hold to allow this tab* opens it **in that tab only** — every other tab stays blocked.
+- ✅ **Temporary allow list** — in Settings, tick a site's checkmark to whitelist it for the rest of the session.
 - 🗂️ **Your list, your rules** — add or remove any site, organized into **Social Media** and **Adult** categories you can toggle as a group.
 - 🔒 **100% local & private** — no accounts, no servers, no tracking. Your list lives in your browser.
 - 🚫 **YouTube is never blocked** by default.
@@ -38,8 +40,9 @@ time, or until you close the browser. Everything else stays exactly where you le
 | :---: | :---: | :---: |
 | The toolbar popup — toggle Focus, pick a duration, see what's blocked. | Where blocked sites land, with a live countdown. | Manage your blocklist, categories, and temporary allows. |
 
-> The interface uses a calm deep-indigo → teal dark theme with a bullseye "Focus" mark,
-> rounded cards, and a glowing power button that pulses while a session is active.
+> The interface takes cues from Claude's warm "paper + terracotta" look — a soft cream
+> canvas, warm near-black ink, and a coral accent — with a bullseye "Focus" mark and a
+> power button that glows and pulses while a session is active.
 
 ---
 
@@ -63,8 +66,9 @@ git clone https://github.com/aknahin/focus.git
 1. **Click the 🎯 icon** to open the control center.
 2. **Start a session** — tap a duration chip (`25 min`, `1 hour`, `Custom…`) or **Until I close the browser**. Tapping the big power button quick-starts a 25-minute sprint.
 3. **Get to work.** Any site on your list now redirects to the *Stay Focused* page.
-4. **Need a break?** Reopen the popup and hit **End Focus session**, or wait for the timer to run out.
-5. **Manage your list** via **Manage blocked sites →** (or the ⚙️ gear): add/remove sites, toggle categories, or tick **temporarily allow** to whitelist a site for the current session only.
+4. **Need a break?** Reopen the popup and **press and hold** *Hold to end session*, or wait for the timer to run out.
+5. **Just one site?** On the block page, **press and hold** *Hold to allow this tab* — it opens there and stays blocked in every other tab.
+6. **Manage your list** via **Manage blocked sites →** (or the ⚙️ gear): add/remove sites, toggle categories, or tick a site to whitelist it for the current session.
 
 ---
 

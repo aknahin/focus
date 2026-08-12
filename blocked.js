@@ -1,4 +1,4 @@
-import { getSessionState, setTemporaryAllows } from "./lib/state.js";
+import { attachHold } from "./lib/hold.js";
 
 const params = new URLSearchParams(location.search);
 const site = params.get("site") || "";
@@ -52,16 +52,12 @@ backBtn.addEventListener("click", () => {
   history.length > 1 ? history.back() : window.close();
 });
 
-allowBtn.addEventListener("click", async () => {
+// Hold to allow — unblocks this domain in THIS TAB ONLY (not the whole
+// session), then loads the site.
+attachHold(allowBtn, async () => {
   if (!site) return;
   allowBtn.disabled = true;
-  const { temporaryAllows } = await getSessionState();
-  const set = new Set(temporaryAllows);
-  set.add(site);
-  await setTemporaryAllows([...set]);
-  // Ensure the background rebuilds rules before we navigate, so the redirect
-  // rule for this domain is gone by the time we load it.
-  await chrome.runtime.sendMessage({ type: "syncRules" });
+  await chrome.runtime.sendMessage({ type: "allowTab", domain: site });
   location.replace("https://" + site);
 });
 

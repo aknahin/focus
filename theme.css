@@ -1,21 +1,28 @@
-/* Focus — shared theme tokens. Calm, premium, deep indigo→teal, dark mode. */
+/* Focus — shared theme tokens.
+   Inspired by Claude's warm "paper + coral" interface: soft cream canvas,
+   near-black warm ink, and Claude's signature terracotta accent. */
 :root {
-  --bg-0: #0b1020;
-  --bg-1: #121a33;
-  --bg-2: #1a2444;
-  --card: rgba(255, 255, 255, 0.04);
-  --card-border: rgba(255, 255, 255, 0.08);
-  --text: #eaf0ff;
-  --text-dim: #a2adcb;
-  --text-faint: #6b779a;
-  --accent: #2dd4bf; /* teal */
-  --accent-2: #6366f1; /* indigo */
-  --accent-soft: rgba(45, 212, 191, 0.14);
-  --danger: #f87171;
+  --bg-0: #f5f4ee; /* warm paper canvas */
+  --bg-1: #efede4;
+  --bg-2: #e8e6da;
+  --card: #ffffff;
+  --card-2: #faf9f5;
+  --card-border: #e5e2d6; /* warm hairline */
+  --text: #1f1e1c; /* warm near-black ink */
+  --text-dim: #6b6a63;
+  --text-faint: #9a988d;
+  --accent: #d97757; /* Claude terracotta */
+  --accent-strong: #bd5d3f;
+  --accent-ink: #7a3a25;
+  --accent-soft: rgba(217, 119, 87, 0.12);
+  --danger: #c0392b;
+  --danger-soft: rgba(192, 57, 43, 0.1);
   --radius: 16px;
   --radius-sm: 10px;
-  --shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
-  --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --shadow: 0 6px 24px rgba(60, 45, 30, 0.08);
+  --shadow-sm: 0 2px 8px rgba(60, 45, 30, 0.06);
+  --font: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    sans-serif;
 }
 
 * {
@@ -27,8 +34,8 @@ body {
   font-family: var(--font);
   color: var(--text);
   background:
-    radial-gradient(1200px 600px at 15% -10%, rgba(99, 102, 241, 0.22), transparent 60%),
-    radial-gradient(1000px 500px at 110% 10%, rgba(45, 212, 191, 0.16), transparent 55%),
+    radial-gradient(1100px 520px at 12% -10%, rgba(217, 119, 87, 0.08), transparent 60%),
+    radial-gradient(900px 480px at 112% 8%, rgba(217, 119, 87, 0.05), transparent 55%),
     var(--bg-0);
   -webkit-font-smoothing: antialiased;
 }
@@ -62,11 +69,13 @@ button {
   background: var(--card);
   border: 1px solid var(--card-border);
   color: var(--text-dim);
-  transition: background 0.15s, color 0.15s;
+  box-shadow: var(--shadow-sm);
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
 }
 .icon-btn:hover {
-  background: rgba(255, 255, 255, 0.09);
+  background: var(--card-2);
   color: var(--text);
+  border-color: var(--accent);
 }
 
 .chip {
@@ -77,9 +86,38 @@ button {
   color: var(--text);
   font-size: 13px;
   font-weight: 600;
+  box-shadow: var(--shadow-sm);
   transition: all 0.15s;
 }
 .chip:hover {
   border-color: var(--accent);
-  color: var(--accent);
+  color: var(--accent-strong);
+}
+
+/* Hold-to-confirm ---------------------------------------------------------
+   A button decorated with attachHold() sweeps a fill from left to right
+   while the user presses and holds; the action fires when the fill completes. */
+.holdable {
+  position: relative;
+  overflow: hidden;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.holdable .hold-label {
+  position: relative;
+  z-index: 1;
+}
+.holdable .hold-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 0;
+  z-index: 0;
+  background: rgba(0, 0, 0, 0.16);
+  pointer-events: none;
+}
+.holdable.holding {
+  cursor: progress;
 }

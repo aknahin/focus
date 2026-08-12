@@ -1,4 +1,5 @@
 import { getSettings } from "./lib/state.js";
+import { attachHold } from "./lib/hold.js";
 
 const els = {
   hero: document.getElementById("hero"),
@@ -96,14 +97,18 @@ els.customChip.addEventListener("click", () => {
 els.power.addEventListener("click", async () => {
   const status = await send({ type: "getStatus" });
   if (status.active) {
-    await render(await send({ type: "disableFocus" }));
+    // While active, ending requires a deliberate hold on the button below —
+    // a stray click shouldn't drop you out of Focus. Nudge toward it.
+    els.endBtn.classList.add("nudge");
+    setTimeout(() => els.endBtn.classList.remove("nudge"), 500);
   } else {
     // Default quick-start when tapping the power button while off: 25 min.
     await start("timed", 25);
   }
 });
 
-els.endBtn.addEventListener("click", async () => {
+// End the session with a press-and-hold, so it can't happen by accident.
+attachHold(els.endBtn, async () => {
   await render(await send({ type: "disableFocus" }));
 });
 

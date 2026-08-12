@@ -84,13 +84,15 @@
 .add-btn {
   padding: 12px 22px;
   border-radius: var(--radius-sm);
-  background: linear-gradient(135deg, var(--accent-2), var(--accent));
-  color: #04121a;
+  background: var(--accent);
+  color: #fff;
   font-weight: 700;
   font-size: 14px;
+  box-shadow: var(--shadow-sm);
+  transition: background 0.15s;
 }
 .add-btn:hover {
-  filter: brightness(1.08);
+  background: var(--accent-strong);
 }
 
 /* Category sections -------------------------------------------------------- */
@@ -127,7 +129,7 @@
   width: 44px;
   height: 26px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.1);
+  background: #e2dfd3;
   border: 1px solid var(--card-border);
   transition: background 0.2s;
   flex: none;

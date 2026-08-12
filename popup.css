@@ -29,8 +29,8 @@
   transition: border-color 0.3s, background 0.3s;
 }
 .hero.active {
-  background: linear-gradient(180deg, rgba(45, 212, 191, 0.10), rgba(99, 102, 241, 0.06));
-  border-color: rgba(45, 212, 191, 0.4);
+  background: linear-gradient(180deg, var(--accent-soft), rgba(217, 119, 87, 0.04));
+  border-color: rgba(217, 119, 87, 0.35);
 }
 
 .power {
@@ -41,9 +41,10 @@
   display: grid;
   place-items: center;
   margin-bottom: 6px;
-  background: radial-gradient(circle at 50% 35%, var(--bg-2), var(--bg-1));
+  background: radial-gradient(circle at 50% 32%, #ffffff, var(--bg-1));
   border: 1px solid var(--card-border);
   color: var(--text-faint);
+  box-shadow: var(--shadow-sm);
   transition: color 0.3s, box-shadow 0.3s, transform 0.1s;
 }
 .power:active {
@@ -58,11 +59,12 @@
 }
 .hero.active .power {
   color: var(--accent);
-  box-shadow: 0 0 0 1px rgba(45, 212, 191, 0.5), 0 0 40px rgba(45, 212, 191, 0.35);
+  background: radial-gradient(circle at 50% 32%, #fff, #fdf1ec);
+  box-shadow: 0 0 0 1px rgba(217, 119, 87, 0.4), 0 0 34px rgba(217, 119, 87, 0.28);
 }
 .hero.active .power-ring {
   border-color: var(--accent);
-  box-shadow: 0 0 24px rgba(45, 212, 191, 0.5);
+  box-shadow: 0 0 22px rgba(217, 119, 87, 0.4);
   animation: pulse 2.4s ease-in-out infinite;
 }
 @keyframes pulse {
@@ -130,21 +132,34 @@
   border-color: var(--accent);
 }
 
-/* End button shown when active */
+/* End button shown when active — press and hold to confirm */
 .endbtn {
   width: 100%;
   padding: 13px;
   border-radius: var(--radius-sm);
-  background: rgba(248, 113, 113, 0.12);
-  border: 1px solid rgba(248, 113, 113, 0.35);
-  color: #fca5a5;
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  color: var(--danger);
   font-size: 14px;
   font-weight: 700;
-  transition: all 0.15s;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s, background 0.15s;
 }
 .endbtn:hover {
-  background: rgba(248, 113, 113, 0.2);
+  border-color: var(--danger);
+  background: var(--danger-soft);
+}
+.endbtn .hold-fill {
+  background: var(--danger-soft);
 }
 .endbtn.hidden {
   display: none;
+}
+.endbtn.nudge {
+  animation: nudge 0.5s ease;
+}
+@keyframes nudge {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-4px); }
+  40%, 80% { transform: translateX(4px); }
 }

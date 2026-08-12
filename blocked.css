@@ -12,7 +12,7 @@
   width: 620px;
   height: 620px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(45, 212, 191, 0.18), transparent 62%);
+  background: radial-gradient(circle, rgba(217, 119, 87, 0.16), transparent 62%);
   filter: blur(10px);
   animation: breathe 7s ease-in-out infinite;
   pointer-events: none;
@@ -30,7 +30,7 @@
   text-align: center;
   padding: 44px 36px 32px;
   border-radius: 24px;
-  background: rgba(18, 26, 51, 0.72);
+  background: rgba(255, 255, 255, 0.85);
   border: 1px solid var(--card-border);
   box-shadow: var(--shadow);
   backdrop-filter: blur(14px);
@@ -107,14 +107,18 @@ h1 {
 .btn-primary {
   padding: 14px;
   border-radius: 12px;
-  background: linear-gradient(135deg, var(--accent-2), var(--accent));
-  color: #04121a;
+  background: var(--accent);
+  color: #fff;
   font-weight: 700;
   font-size: 15px;
-  transition: filter 0.15s;
+  box-shadow: var(--shadow-sm);
+  transition: background 0.15s;
 }
 .btn-primary:hover {
-  filter: brightness(1.08);
+  background: var(--accent-strong);
+}
+.btn-ghost .hold-fill {
+  background: var(--accent-soft);
 }
 .btn-ghost {
   padding: 12px;

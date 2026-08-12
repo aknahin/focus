@@ -66,6 +66,39 @@ async function syncRules() {
   await updateBadge();
 }
 
+// Allow a domain in a single tab only (not the whole session). Implemented as
+// a high-priority session rule scoped to that tabId, so every other tab stays
+// blocked. Session rules clear automatically when the browser closes.
+async function allowTabForDomain(tabId, domain) {
+  if (tabId == null || !domain) return { ok: false };
+  const existing = await chrome.declarativeNetRequest.getSessionRules();
+  const nextId = existing.reduce((m, r) => Math.max(m, r.id), 0) + 1;
+  await chrome.declarativeNetRequest.updateSessionRules({
+    addRules: [
+      {
+        id: nextId,
+        priority: 2, // outrank the block rules (priority 1)
+        action: { type: "allow" },
+        condition: {
+          urlFilter: `||${domain}^`,
+          resourceTypes: ["main_frame"],
+          tabIds: [tabId],
+        },
+      },
+    ],
+  });
+  return { ok: true };
+}
+
+async function clearTabAllows() {
+  const existing = await chrome.declarativeNetRequest.getSessionRules();
+  if (existing.length) {
+    await chrome.declarativeNetRequest.updateSessionRules({
+      removeRuleIds: existing.map((r) => r.id),
+    });
+  }
+}
+
 async function updateBadge() {
   const status = await getStatus();
   try {
@@ -110,6 +143,7 @@ async function disableFocus() {
   });
   // Allowlist is per-session; clear it so the next session starts clean.
   await chrome.storage.session.set({ [KEYS.temporaryAllows]: [] });
+  await clearTabAllows();
   await chrome.alarms.clear(ALARM_FOCUS_END);
   await syncRules();
   return getStatus();
@@ -139,7 +173,18 @@ chrome.storage.onChanged.addListener((changes, area) => {
   }
 });
 
-chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
+// Drop a tab's allow rules when it closes, so they don't linger.
+chrome.tabs.onRemoved.addListener(async (tabId) => {
+  const existing = await chrome.declarativeNetRequest.getSessionRules();
+  const removeRuleIds = existing
+    .filter((r) => r.condition?.tabIds?.includes(tabId))
+    .map((r) => r.id);
+  if (removeRuleIds.length) {
+    await chrome.declarativeNetRequest.updateSessionRules({ removeRuleIds });
+  }
+});
+
+chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   (async () => {
     switch (msg?.type) {
       case "getStatus":
@@ -150,6 +195,9 @@ chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
         break;
       case "disableFocus":
         sendResponse(await disableFocus());
+        break;
+      case "allowTab":
+        sendResponse(await allowTabForDomain(sender.tab?.id, msg.domain));
         break;
       case "syncRules":
         await syncRules();
