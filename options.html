@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="theme.css" />
+    <link rel="stylesheet" href="options.css" />
+    <title>Focus — Settings</title>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="page-top">
+        <div class="brand">
+          <svg class="mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" stroke="url(#g)" stroke-width="2" />
+            <circle cx="12" cy="12" r="5" stroke="url(#g)" stroke-width="2" />
+            <circle cx="12" cy="12" r="1.6" fill="#2dd4bf" />
+            <defs>
+              <linearGradient id="g" x1="3" y1="3" x2="21" y2="21">
+                <stop stop-color="#6366f1" />
+                <stop offset="1" stop-color="#2dd4bf" />
+              </linearGradient>
+            </defs>
+          </svg>
+          <div>
+            <div class="brand-title">Focus</div>
+            <div class="brand-sub">Blocked sites</div>
+          </div>
+        </div>
+        <div class="status-pill" id="statusPill">Focus is OFF</div>
+      </header>
+
+      <p class="lead">
+        These sites are blocked while Focus mode is on. Add or remove sites, or
+        tap the check to <strong>temporarily allow</strong> a site for the current session.
+      </p>
+
+      <form class="add-row" id="addForm">
+        <input
+          id="addInput"
+          type="text"
+          placeholder="Add a website to block, e.g. news.ycombinator.com"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <select id="addCategory" aria-label="Category">
+          <option value="social">Social Media</option>
+          <option value="adult">Adult</option>
+        </select>
+        <button type="submit" class="add-btn">Add</button>
+      </form>
+
+      <div id="sections"></div>
+
+      <footer class="page-foot">
+        <button class="ghost-btn" id="restoreBtn">Restore default list</button>
+        <span class="hint">Temporary allows reset when the session ends.</span>
+      </footer>
+    </div>
+
+    <template id="siteRowTpl">
+      <div class="site-row">
+        <span class="dot"></span>
+        <span class="domain"></span>
+        <span class="allowed-tag">allowed</span>
+        <button class="check" title="Temporarily allow for this session" aria-label="Temporarily allow">
+          <svg viewBox="0 0 24 24" fill="none" width="16" height="16">
+            <path d="M5 12.5 10 17.5 19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <button class="remove" title="Remove from list" aria-label="Remove">
+          <svg viewBox="0 0 24 24" fill="none" width="16" height="16">
+            <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </template>
+
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

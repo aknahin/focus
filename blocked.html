@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="theme.css" />
+    <link rel="stylesheet" href="blocked.css" />
+    <title>Stay Focused</title>
+  </head>
+  <body>
+    <main class="stage">
+      <div class="halo"></div>
+      <div class="card">
+        <div class="emoji">🎯</div>
+        <h1>Stay focused</h1>
+        <p class="tagline">You blocked this site so future-you could get things done.</p>
+
+        <div class="site-chip" id="siteChip">this site</div>
+
+        <div class="timer" id="timerWrap" hidden>
+          <span class="timer-label">Focus ends in</span>
+          <span class="timer-val" id="timerVal">—</span>
+        </div>
+        <div class="timer" id="sessionWrap" hidden>
+          <span class="timer-val">On until you close the browser</span>
+        </div>
+
+        <div class="actions">
+          <button class="btn-primary" id="backBtn">← Take me back</button>
+          <button class="btn-ghost" id="allowBtn">Allow just this site</button>
+        </div>
+        <p class="fineprint" id="fineprint">
+          Allowing a site keeps it open only for the current Focus session.
+        </p>
+      </div>
+    </main>
+    <script type="module" src="blocked.js"></script>
+  </body>
+</html>

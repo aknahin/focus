@@ -1,0 +1,150 @@
+.popup {
+  width: 360px;
+  padding: 18px 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.brand span {
+  font-size: 17px;
+}
+
+/* Hero -------------------------------------------------------------------- */
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 22px 16px 24px;
+  border-radius: var(--radius);
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--shadow);
+  transition: border-color 0.3s, background 0.3s;
+}
+.hero.active {
+  background: linear-gradient(180deg, rgba(45, 212, 191, 0.10), rgba(99, 102, 241, 0.06));
+  border-color: rgba(45, 212, 191, 0.4);
+}
+
+.power {
+  position: relative;
+  width: 108px;
+  height: 108px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  margin-bottom: 6px;
+  background: radial-gradient(circle at 50% 35%, var(--bg-2), var(--bg-1));
+  border: 1px solid var(--card-border);
+  color: var(--text-faint);
+  transition: color 0.3s, box-shadow 0.3s, transform 0.1s;
+}
+.power:active {
+  transform: scale(0.97);
+}
+.power-ring {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.hero.active .power {
+  color: var(--accent);
+  box-shadow: 0 0 0 1px rgba(45, 212, 191, 0.5), 0 0 40px rgba(45, 212, 191, 0.35);
+}
+.hero.active .power-ring {
+  border-color: var(--accent);
+  box-shadow: 0 0 24px rgba(45, 212, 191, 0.5);
+  animation: pulse 2.4s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+
+.status {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.sub {
+  font-size: 13px;
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+}
+.hero.active .sub {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* Durations --------------------------------------------------------------- */
+.durations {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.dur-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.chip.wide {
+  width: 100%;
+  text-align: center;
+}
+.durations.hidden {
+  display: none;
+}
+
+/* Stat + manage ----------------------------------------------------------- */
+.stat {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--text-dim);
+  font-size: 13px;
+  padding: 0 2px;
+}
+
+.manage {
+  width: 100%;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  border: 1px solid var(--card-border);
+  color: var(--text-dim);
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.15s;
+}
+.manage:hover {
+  color: var(--text);
+  border-color: var(--accent);
+}
+
+/* End button shown when active */
+.endbtn {
+  width: 100%;
+  padding: 13px;
+  border-radius: var(--radius-sm);
+  background: rgba(248, 113, 113, 0.12);
+  border: 1px solid rgba(248, 113, 113, 0.35);
+  color: #fca5a5;
+  font-size: 14px;
+  font-weight: 700;
+  transition: all 0.15s;
+}
+.endbtn:hover {
+  background: rgba(248, 113, 113, 0.2);
+}
+.endbtn.hidden {
+  display: none;
+}
