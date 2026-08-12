@@ -36,9 +36,18 @@ time, or until you close the browser. Everything else stays exactly where you le
 
 ## 📸 A look inside
 
-| Control Center | Stay Focused | Settings |
-| :---: | :---: | :---: |
-| The toolbar popup — toggle Focus, pick a duration, see what's blocked. | Where blocked sites land, with a live countdown. | Manage your blocklist, categories, and temporary allows. |
+<table>
+  <tr>
+    <td width="34%" valign="top"><img src="docs/control-center.png" alt="Focus control center popup" width="100%" /></td>
+    <td width="33%" valign="top"><img src="docs/stay-focused.png" alt="Stay Focused block page" width="100%" /></td>
+    <td width="33%" valign="top"><img src="docs/settings.png" alt="Focus settings and blocklist" width="100%" /></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Control Center</b><br/><sub>Toggle Focus, pick a duration, see what's blocked.</sub></td>
+    <td align="center"><b>Stay Focused</b><br/><sub>Where blocked sites land, with a live countdown.</sub></td>
+    <td align="center"><b>Settings</b><br/><sub>Manage your blocklist, categories &amp; per-session allows.</sub></td>
+  </tr>
+</table>
 
 > The interface takes cues from Claude's warm "paper + terracotta" look — a soft cream
 > canvas, warm near-black ink, and a coral accent — with a bullseye "Focus" mark and a
